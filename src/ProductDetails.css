@@ -1,0 +1,101 @@
+
+/* Product Details Page */
+.details-card {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  background-color: white;
+  padding: 40px;
+  margin: 30px;
+  border-radius: 15px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Product Image */
+.details-card img {
+  width: 350px;
+  height: 350px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+/* Product Information */
+.details-card h1 {
+  font-size: 32px;
+  color: #18263E;
+  margin: 15px 0;
+}
+
+.details-card h2 {
+  font-size: 26px;
+  color: #255F9F;
+  margin-bottom: 15px;
+}
+
+.details-card p {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Subtitle */
+.details-card .subtitle {
+  color: #255F9F;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* Stock */
+.details-card .stock {
+  color: #219653;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+/* Add to Cart Button */
+.details-card button {
+  background-color: #255F9F;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.details-card button:hover {
+  background-color: #18263E;
+}
+
+/* Back to Products Link */
+.details-card a {
+  color: #255F9F;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.details-card a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Responsive */
+@media (max-width: 700px) {
+  .details-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    margin: 15px;
+    gap: 20px;
+  }
+
+  .details-card img {
+    width: 100%;
+    height: 250px;
+  }
+
+  .details-card h1 {
+    font-size: 25px;
+  }
+}
