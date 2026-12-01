@@ -1,6 +1,6 @@
 
 import { useParams, Link } from "react-router-dom";
-
+import "./ProductDetails.css";
 const products = [
   { id: 1, name: "iPhone 15", price: 799, image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600", description: "Powerful smartphone with an excellent camera and beautiful display." },
   { id: 2, name: "Headphones", price: 149, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600", description: "Enjoy your favorite music with high-quality sound." },
