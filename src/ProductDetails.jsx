@@ -1,16 +1,82 @@
 
-import { useParams, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import "./ProductDetails.css";
-const products = [
-  { id: 1, name: "iPhone 15", price: 799, image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600", description: "Powerful smartphone with an excellent camera and beautiful display." },
-  { id: 2, name: "Headphones", price: 149, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600", description: "Enjoy your favorite music with high-quality sound." },
-  { id: 3, name: "Smart Watch", price: 199, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600", description: "Track your activity and stay connected." },
-  { id: 4, name: "Camera", price: 599, image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600", description: "Capture beautiful memories with this digital camera." }
-];
 
 function ProductDetails({ addToCart }) {
   const { id } = useParams();
-  const product = products.find((item) => item.id === Number(id));
+  const navigate = useNavigate();
+
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [cartMessage, setCartMessage] = useState("");
+
+  function getImageUrl(image) {
+    if (!image) {
+      return "https://placehold.co/500x500?text=No+Image";
+    }
+
+    if (image.startsWith("http://") || image.startsWith("https://")) {
+      return image;
+    }
+
+    return `http://127.0.0.1:8000${image.startsWith("/") ? "" : "/"}${image}`;
+  }
+
+  useEffect(() => {
+    setLoading(true);
+
+    fetch(`http://127.0.0.1:8000/api/products/${id}/`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Product not found");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setProduct(data);
+      })
+      .catch((error) => {
+        console.error("Product API Error:", error);
+        setProduct(null);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, [id]);
+
+  // BUY NOW - GO DIRECTLY TO CHECKOUT
+  const buyNow = () => {
+    if (!product || Number(product.stock) <= 0) {
+      return;
+    }
+
+    navigate("/cart", {
+      state: {
+        buyNowProduct: product,
+      },
+    });
+  };
+
+  // ADD TO CART
+  const handleAddToCart = () => {
+    if (!product || Number(product.stock) <= 0) {
+      return;
+    }
+
+    if (typeof addToCart !== "function") {
+      console.error("addToCart function is not connected.");
+      setCartMessage("Unable to add product. Please try again.");
+      return;
+    }
+
+    addToCart(product);
+    setCartMessage(`${product.name} added to your cart!`);
+  };
+
+  if (loading) {
+    return <h2>Loading product...</h2>;
+  }
 
   if (!product) {
     return <h2>Product not found!</h2>;
@@ -18,21 +84,55 @@ function ProductDetails({ addToCart }) {
 
   return (
     <div className="details-card">
-      <img src={product.image} alt={product.name} />
+      <img
+        src={getImageUrl(product.image)}
+        alt={product.name}
+        onError={(e) => {
+          e.currentTarget.src =
+            "https://placehold.co/500x500?text=Image+Not+Found";
+        }}
+      />
 
       <div>
         <p className="subtitle">PRODUCT DETAILS</p>
+
         <h1>{product.name}</h1>
-        <h2>${product.price}</h2>
+
+        <h2>₹{Number(product.price).toLocaleString("en-IN")}</h2>
+
         <p>{product.description}</p>
 
-        <p className="stock">✓ In Stock</p>
+        <p className="stock">
+          {Number(product.stock) > 0
+            ? `✓ In Stock (${product.stock} available)`
+            : "✗ Out of Stock"}
+        </p>
 
-        <button onClick={() => addToCart(product)}>
-          Add to Cart
-        </button>
+        {Number(product.stock) > 0 ? (
+          <>
+            <button className="buy-now-btn" onClick={buyNow}>
+                      Buy Now
+            </button>
 
-        <p><Link to="/products">← Back to Products</Link></p>
+            <button className="add-cart-btn" onClick={handleAddToCart}>
+                     Add to Cart
+            </button>
+
+            {cartMessage && (
+              <p className="cart-success-message">
+                {cartMessage}
+              </p>
+            )}
+          </>
+        ) : (
+          <button disabled>
+            Out of Stock
+          </button>
+        )}
+
+        <p>
+          <Link to="/products">← Back to Products</Link>
+        </p>
       </div>
     </div>
   );

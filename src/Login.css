@@ -99,3 +99,29 @@
     padding: 25px 20px;
   }
 }
+
+
+
+.register-link {
+  margin-top: 22px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.register-link span,
+.register-link a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: color 0.3s ease;
+}
+
+.register-link span:hover,
+.register-link a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+

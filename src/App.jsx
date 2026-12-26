@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
@@ -10,7 +10,9 @@ import ProductDetails from "./ProductDetails";
 import Cart from "./Cart";
 import Profile from "./Profile";
 import Login from "./Login";
-
+import Register from "./Register";
+import MyOrders from "./MyOrders";
+import AdminDashboard from "./AdminDashboard";
 
 import "./Navbar.css";
 import "./Sidebar.css";
@@ -18,6 +20,17 @@ import "./Addcart.css";
 import "./Cart.css";
 import "./Profile.css";
 import "./Login.css";
+
+// Protect customer pages
+function ProtectedRoute({ children }) {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
 
 function App() {
   const [cart, setCart] = useState([]);
@@ -95,11 +108,34 @@ function App() {
               }
             />
 
-            <Route path="/profile" element={<Profile />} />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
 
             <Route path="/login" element={<Login />} />
 
-            
+            <Route path="/register" element={<Register />} />
+
+            <Route
+              path="/my-orders"
+              element={
+                <ProtectedRoute>
+                  <MyOrders />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* Admin Dashboard */}
+            <Route
+              path="/admin-dashboard"
+              element={<AdminDashboard />}
+            />
+
           </Routes>
         </main>
       </div>

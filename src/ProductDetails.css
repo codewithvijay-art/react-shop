@@ -108,3 +108,41 @@
     font-size: 25px;
   }
 }
+.buy-now-btn,
+.add-cart-btn {
+  padding: 13px 26px;
+  margin: 12px 10px 8px 0;
+  min-width: 135px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Buy Now */
+.buy-now-btn {
+  background: #172B3A;
+  color: #ffffff;
+  border: 2px solid #172B3A;
+}
+
+.buy-now-btn:hover {
+  background: #263F50;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(23, 43, 58, 0.2);
+}
+
+/* Add to Cart */
+.add-cart-btn {
+  background: #087F6E;
+  color: #ffffff;
+  border: 2px solid #087F6E;
+}
+
+.add-cart-btn:hover {
+  background: #066657;
+  border-color: #066657;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(8, 127, 110, 0.2);
+}
