@@ -41,6 +41,7 @@ function AdminDashboard() {
   });
   const [editImage, setEditImage] = useState(null);
 
+  
   // LOAD PRODUCTS
   useEffect(() => {
     fetch(`${API_BASE_URL}/products/`)
@@ -67,7 +68,7 @@ function AdminDashboard() {
     setOrdersLoading(true);
     setOrdersError("");
 
-    fetch("${API_BASE_URL}/admin-orders/", {
+    fetch(`${API_BASE_URL}/admin-orders/`, {
       headers: {
         Authorization: `Token ${token}`,
       },
@@ -226,15 +227,15 @@ function AdminDashboard() {
       }
 
       const response = await fetch(
-        "`${API_BASE_URL}/products/`,",
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Token ${token}`,
-          },
-          body: formData,
-        }
-      );
+  `${API_BASE_URL}/products/`,
+  {
+    method: "POST",
+    headers: {
+      Authorization: `Token ${token}`,
+    },
+    body: formData,
+  }
+);
 
       const data = await response.json();
 
