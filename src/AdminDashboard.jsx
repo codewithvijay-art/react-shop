@@ -43,7 +43,7 @@ function AdminDashboard() {
 
   // LOAD PRODUCTS
   useEffect(() => {
-    fetch("${API_BASE_URL}/products/")
+    fetch(`${API_BASE_URL}/products/`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Unable to load products.");
