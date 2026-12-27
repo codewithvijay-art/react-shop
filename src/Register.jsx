@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import "./Login.css";
 
+const API_BASE_URL = "https://react-shop-backend-indol.vercel.app/api";
+
 function Register() {
   const navigate = useNavigate();
 
@@ -23,21 +25,18 @@ function Register() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/register/",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            username,
-            email,
-            password,
-            password2: confirmPassword,
-          }),
-        }
-      );
+      const response = await fetch(`${API_BASE_URL}/register/`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username,
+          email,
+          password,
+          password2: confirmPassword,
+        }),
+      });
 
       const data = await response.json();
 
@@ -56,6 +55,7 @@ function Register() {
       navigate("/login");
 
     } catch (error) {
+      console.error("Registration Error:", error);
       alert("Unable to connect to Django server.");
     } finally {
       setLoading(false);

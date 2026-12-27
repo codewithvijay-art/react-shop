@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 
+const API_BASE_URL = "https://react-shop-backend-indol.vercel.app/api";
+
 function Login() {
   const navigate = useNavigate();
 
@@ -12,11 +14,10 @@ function Login() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-
     setLoading(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/login/", {
+      const response = await fetch(`${API_BASE_URL}/login/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -34,25 +35,17 @@ function Login() {
         return;
       }
 
-      // Save authentication token
       localStorage.setItem("token", data.token);
-
-      // Save user details
       localStorage.setItem("username", data.username);
       localStorage.setItem("email", data.email);
-
-      // Save admin status
       localStorage.setItem("is_staff", data.is_staff);
 
-      // Notify Navbar immediately
       window.dispatchEvent(new Event("authChanged"));
 
-      // Redirect to Home page
-      // Redirect based on user role
       if (data.is_staff === true) {
-          navigate("/admin-dashboard");
+        navigate("/admin-dashboard");
       } else {
-             navigate("/");
+        navigate("/");
       }
 
     } catch (error) {
@@ -66,7 +59,6 @@ function Login() {
   return (
     <div className="login-page">
       <div className="login-card">
-
         <h1>Login</h1>
 
         <p className="subtitle">
@@ -74,7 +66,6 @@ function Login() {
         </p>
 
         <form onSubmit={handleSubmit}>
-
           <label>Email Address</label>
           <input
             type="email"
@@ -103,9 +94,7 @@ function Login() {
               Create Account
             </span>
           </p>
-
         </form>
-
       </div>
     </div>
   );

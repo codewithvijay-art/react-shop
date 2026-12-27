@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { Navigate } from "react-router-dom";
 import "./AdminDashboard.css";
+const API_BASE_URL = "https://react-shop-backend-indol.vercel.app/api";
 
 function AdminDashboard() {
   const token = localStorage.getItem("token");
@@ -42,7 +43,7 @@ function AdminDashboard() {
 
   // LOAD PRODUCTS
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/products/")
+    fetch("${API_BASE_URL}/products/")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Unable to load products.");
@@ -66,7 +67,7 @@ function AdminDashboard() {
     setOrdersLoading(true);
     setOrdersError("");
 
-    fetch("http://127.0.0.1:8000/api/admin-orders/", {
+    fetch("${API_BASE_URL}/admin-orders/", {
       headers: {
         Authorization: `Token ${token}`,
       },
@@ -128,7 +129,7 @@ function AdminDashboard() {
       }
 
       const response = await fetch(
-        `http://127.0.0.1:8000/api/products/${editingProductId}/`,
+        `${API_BASE_URL}/products/${editingProductId}/`,
         {
           method: "PATCH",
           headers: {
@@ -173,7 +174,7 @@ function AdminDashboard() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/api/products/${productId}/delete/`,
+        `${API_BASE_URL}/products/${productId}/delete/`,
         {
           method: "DELETE",
           headers: {
@@ -225,7 +226,7 @@ function AdminDashboard() {
       }
 
       const response = await fetch(
-        "http://127.0.0.1:8000/api/products/",
+        "`${API_BASE_URL}/products/`,",
         {
           method: "POST",
           headers: {
@@ -284,7 +285,7 @@ function AdminDashboard() {
       formData.append("price", newPrice);
 
       const response = await fetch(
-        `http://127.0.0.1:8000/api/products/${productId}/`,
+        `${API_BASE_URL}/products/${productId}/`,
         {
           method: "PATCH",
           headers: {
@@ -334,7 +335,7 @@ function AdminDashboard() {
       formData.append("stock", newStock);
 
       const response = await fetch(
-        `http://127.0.0.1:8000/api/products/${productId}/`,
+        `${API_BASE_URL}/products/${productId}/`,
         {
           method: "PATCH",
           headers: {

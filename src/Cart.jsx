@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import "./Checkout.css";
 
+const API_BASE_URL = "https://react-shop-backend-indol.vercel.app/api";
+
 function Cart({ cart, removeFromCart, updateQuantity }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -77,7 +79,7 @@ function Cart({ cart, removeFromCart, updateQuantity }) {
       // STEP 1: CREATE RAZORPAY ORDER
 
       const response = await fetch(
-        "http://127.0.0.1:8000/api/create-payment/",
+        `${API_BASE_URL}/create-payment/`,
         {
           method: "POST",
           headers: {
@@ -117,7 +119,7 @@ function Cart({ cart, removeFromCart, updateQuantity }) {
             // STEP 3: VERIFY PAYMENT
 
             const verifyResponse = await fetch(
-              "http://127.0.0.1:8000/api/verify-payment/",
+              `${API_BASE_URL}/verify-payment/`,
               {
                 method: "POST",
                 headers: {
@@ -202,9 +204,11 @@ function Cart({ cart, removeFromCart, updateQuantity }) {
       return "https://placehold.co/300x300?text=No+Image";
     }
 
-    return image.startsWith("http")
-      ? image
-      : `http://127.0.0.1:8000${image.startsWith("/") ? "" : "/"}${image}`;
+    if (image.startsWith("http://") || image.startsWith("https://")) {
+      return image;
+    }
+
+    return `${API_BASE_URL.replace("/api", "")}${image.startsWith("/") ? "" : "/"}${image}`;
   }
 
   return (
@@ -337,16 +341,16 @@ function Cart({ cart, removeFromCart, updateQuantity }) {
                     </button>
 
                     {!buyNowProduct && (
-  <button
-    type="button"
-    className="remove-cart-button"
-    onClick={() => removeFromCart(item.id)}
-    disabled={loading}
-  >
-    <Trash2 size={15} />
-    Remove
-  </button>
-)}
+                      <button
+                        type="button"
+                        className="remove-cart-button"
+                        onClick={() => removeFromCart(item.id)}
+                        disabled={loading}
+                      >
+                        <Trash2 size={15} />
+                        Remove
+                      </button>
+                    )}
 
                   </div>
 
@@ -367,7 +371,7 @@ function Cart({ cart, removeFromCart, updateQuantity }) {
 
         </div>
       )}
-     
+
     </div>
   );
 }

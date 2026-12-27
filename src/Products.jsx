@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import "./Products.css";
 
+const API_BASE_URL = "https://react-shop-backend-indol.vercel.app/api";
+
 function Products({ addToCart }) {
   const navigate = useNavigate();
 
@@ -34,12 +36,12 @@ function Products({ addToCart }) {
       return image;
     }
 
-    return `http://127.0.0.1:8000${image.startsWith("/") ? "" : "/"}${image}`;
+    return `${API_BASE_URL.replace("/api", "")}${image.startsWith("/") ? "" : "/"}${image}`;
   }
 
   // LOAD PRODUCTS
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/products/")
+    fetch(`${API_BASE_URL}/products/`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Unable to load products");
@@ -95,7 +97,7 @@ function Products({ addToCart }) {
       }
 
       const response = await fetch(
-        `http://127.0.0.1:8000/api/products/${editingProduct}/`,
+        `${API_BASE_URL}/products/${editingProduct}/`,
         {
           method: "PATCH",
           headers: {
@@ -141,7 +143,7 @@ function Products({ addToCart }) {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/api/products/${productId}/delete/`,
+        `${API_BASE_URL}/products/${productId}/delete/`,
         {
           method: "DELETE",
           headers: {

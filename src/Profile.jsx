@@ -2,6 +2,8 @@
 import { useState } from "react";
 import "./Profile.css";
 
+const API_BASE_URL = "https://react-shop-backend-indol.vercel.app/api";
+
 function Profile() {
   const [username, setUsername] = useState(
     localStorage.getItem("username") || ""
@@ -19,17 +21,14 @@ function Profile() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/profile/",
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Token ${localStorage.getItem("token")}`,
-          },
-          body: JSON.stringify({ username, email }),
-        }
-      );
+      const response = await fetch(`${API_BASE_URL}/profile/`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Token ${localStorage.getItem("token")}`,
+        },
+        body: JSON.stringify({ username, email }),
+      });
 
       const data = await response.json();
 
@@ -49,6 +48,7 @@ function Profile() {
       alert("Profile updated successfully!");
 
     } catch (error) {
+      console.error("Profile Update Error:", error);
       alert("Unable to connect to Django server.");
     } finally {
       setLoading(false);

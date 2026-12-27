@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { Package, ShoppingBag, IndianRupee } from "lucide-react";
 import "./MyOrders.css";
 
+const API_BASE_URL = "https://react-shop-backend-indol.vercel.app/api";
+
 function MyOrders() {
   const [orders, setOrders] = useState([]);
   const [products, setProducts] = useState([]);
@@ -21,12 +23,12 @@ function MyOrders() {
 
       try {
         const [orderResponse, productResponse] = await Promise.all([
-          fetch("http://127.0.0.1:8000/api/my-orders/", {
+          fetch(`${API_BASE_URL}/my-orders/`, {
             headers: {
               Authorization: `Token ${token}`,
             },
           }),
-          fetch("http://127.0.0.1:8000/api/products/"),
+          fetch(`${API_BASE_URL}/products/`),
         ]);
 
         if (!orderResponse.ok) {
@@ -59,9 +61,11 @@ function MyOrders() {
   function getImageUrl(image) {
     if (!image) return "";
 
-    if (image.startsWith("http")) return image;
+    if (image.startsWith("http://") || image.startsWith("https://")) {
+      return image;
+    }
 
-    return `http://127.0.0.1:8000${image}`;
+    return `${API_BASE_URL.replace("/api", "")}${image.startsWith("/") ? "" : "/"}${image}`;
   }
 
   const totalSpent = orders.reduce(
@@ -115,9 +119,11 @@ function MyOrders() {
           <span>
             <ShoppingBag size={16} /> Order Status
           </span>
-          <strong>{orders.filter(
-            (order) => order.status === "Confirmed"
-          ).length} Confirmed</strong>
+          <strong>
+            {orders.filter(
+              (order) => order.status === "Confirmed"
+            ).length} Confirmed
+          </strong>
         </div>
       </div>
 

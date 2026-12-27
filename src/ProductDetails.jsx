@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import "./ProductDetails.css";
 
+const API_BASE_URL = "https://react-shop-backend-indol.vercel.app/api";
+
 function ProductDetails({ addToCart }) {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -20,13 +22,13 @@ function ProductDetails({ addToCart }) {
       return image;
     }
 
-    return `http://127.0.0.1:8000${image.startsWith("/") ? "" : "/"}${image}`;
+    return `${API_BASE_URL.replace("/api", "")}${image.startsWith("/") ? "" : "/"}${image}`;
   }
 
   useEffect(() => {
     setLoading(true);
 
-    fetch(`http://127.0.0.1:8000/api/products/${id}/`)
+    fetch(`${API_BASE_URL}/products/${id}/`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Product not found");
@@ -45,7 +47,6 @@ function ProductDetails({ addToCart }) {
       });
   }, [id]);
 
-  // BUY NOW - GO DIRECTLY TO CHECKOUT
   const buyNow = () => {
     if (!product || Number(product.stock) <= 0) {
       return;
@@ -58,7 +59,6 @@ function ProductDetails({ addToCart }) {
     });
   };
 
-  // ADD TO CART
   const handleAddToCart = () => {
     if (!product || Number(product.stock) <= 0) {
       return;
@@ -111,11 +111,11 @@ function ProductDetails({ addToCart }) {
         {Number(product.stock) > 0 ? (
           <>
             <button className="buy-now-btn" onClick={buyNow}>
-                      Buy Now
+              Buy Now
             </button>
 
             <button className="add-cart-btn" onClick={handleAddToCart}>
-                     Add to Cart
+              Add to Cart
             </button>
 
             {cartMessage && (
