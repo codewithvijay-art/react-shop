@@ -1,6 +1,11 @@
 
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import {
+  useNavigate,
+  Link,
+  useSearchParams
+} from "react-router-dom";
+
 import "./Products.css";
 
 const API_BASE_URL = "https://react-shop-backend-indol.vercel.app/api";
@@ -8,11 +13,23 @@ const API_BASE_URL = "https://react-shop-backend-indol.vercel.app/api";
 function Products({ addToCart }) {
   const navigate = useNavigate();
 
+  // SEARCH
+  const [searchParams] = useSearchParams();
+
+  const searchQuery = (
+    searchParams.get("search") || ""
+  ).trim();
+
+  const searchTerm = searchQuery.toLowerCase();
+
+  // PRODUCT STATES
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // EDIT PRODUCT STATES
   const [editingProduct, setEditingProduct] = useState(null);
+
   const [editProduct, setEditProduct] = useState({
     name: "",
     price: "",
@@ -32,7 +49,10 @@ function Products({ addToCart }) {
       return "https://placehold.co/300x300?text=No+Image";
     }
 
-    if (image.startsWith("http://") || image.startsWith("https://")) {
+    if (
+      image.startsWith("http://") ||
+      image.startsWith("https://")
+    ) {
       return image;
     }
 
@@ -56,6 +76,16 @@ function Products({ addToCart }) {
       })
       .finally(() => setLoading(false));
   }, []);
+
+  // SEARCH FILTER
+  const filteredProducts = products.filter((product) => {
+    const searchableText = `
+      ${product.name || ""}
+      ${product.description || ""}
+    `.toLowerCase();
+
+    return searchableText.includes(searchTerm);
+  });
 
   // OPEN EDIT FORM
   const handleEdit = (product) => {
@@ -161,7 +191,9 @@ function Products({ addToCart }) {
       }
 
       setProducts((previousProducts) =>
-        previousProducts.filter((product) => product.id !== productId)
+        previousProducts.filter(
+          (product) => product.id !== productId
+        )
       );
 
       alert("Product deleted successfully!");
@@ -181,9 +213,13 @@ function Products({ addToCart }) {
   };
 
   // LOADING AND ERROR
-  if (loading) return <h2>Loading products...</h2>;
+  if (loading) {
+    return <h2>Loading products...</h2>;
+  }
 
-  if (error) return <h2>{error}</h2>;
+  if (error) {
+    return <h2>{error}</h2>;
+  }
 
   if (products.length === 0) {
     return <h2>No products available.</h2>;
@@ -192,10 +228,17 @@ function Products({ addToCart }) {
   return (
     <div className="products-container">
 
-      <h1>Explore Our Collection</h1>
+      {/* PAGE HEADING */}
+      <h1>
+        {searchTerm
+          ? `Search Results for "${searchQuery}"`
+          : "Explore Our Collection"}
+      </h1>
 
       <p className="subtitle">
-        Discover the latest smartphones, top brands and great deals.
+        {searchTerm
+          ? `Found ${filteredProducts.length} matching product(s).`
+          : "Discover the latest smartphones, top brands and great deals."}
       </p>
 
       {/* ADMIN ADD PRODUCT */}
@@ -266,7 +309,9 @@ function Products({ addToCart }) {
           <input
             type="file"
             accept="image/*"
-            onChange={(e) => setEditImage(e.target.files[0])}
+            onChange={(e) =>
+              setEditImage(e.target.files[0])
+            }
           />
 
           <button
@@ -290,10 +335,27 @@ function Products({ addToCart }) {
         </div>
       )}
 
+      {/* NO SEARCH RESULTS */}
+      {filteredProducts.length === 0 && (
+        <div className="no-search-results">
+          <h2>No Products Found</h2>
+
+          <p>
+            Sorry, we couldn't find "{searchQuery}".
+          </p>
+
+          <button
+            onClick={() => navigate("/products")}
+          >
+            View All Products
+          </button>
+        </div>
+      )}
+
       {/* PRODUCT CARDS */}
       <div className="product-grid">
 
-        {products.map((product) => (
+        {filteredProducts.map((product) => (
           <div className="product-card" key={product.id}>
 
             <Link
@@ -334,7 +396,9 @@ function Products({ addToCart }) {
                   Edit Product
                 </button>
 
-                <button onClick={() => deleteProduct(product.id)}>
+                <button
+                  onClick={() => deleteProduct(product.id)}
+                >
                   Delete Product
                 </button>
 
@@ -361,7 +425,10 @@ function Products({ addToCart }) {
 
               </div>
             ) : (
-              <button className="out-stock-btn" disabled>
+              <button
+                className="out-stock-btn"
+                disabled
+              >
                 Out of Stock
               </button>
             )}
